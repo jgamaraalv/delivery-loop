@@ -1,0 +1,18 @@
+# Python runtime artifacts (memory sidecar scripts)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Agent-memory + retro artifacts (written into host repos at runtime, never committed here)
+.claude/agent-memory/
+docs/feedbackloops/
+
+# Local Claude Code state
+.claude/settings.local.json
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/

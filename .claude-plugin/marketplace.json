@@ -1,0 +1,30 @@
+{
+  "name": "delivery-loop",
+  "owner": {
+    "name": "João Vequiato",
+    "email": "guilive13@gmail.com"
+  },
+  "metadata": {
+    "description": "Marketplace for the Delivery Chain plugin — multi-agent frontend/backend/fullstack delivery loops for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "delivery-chain",
+      "source": "./",
+      "description": "Continuous fullstack delivery loops — orchestrates frontend, backend, and quality subagents through a test → diagnose → fix → review → secure → re-test cycle until the work is production-ready.",
+      "version": "1.0.0",
+      "author": {
+        "name": "João Vequiato",
+        "email": "guilive13@gmail.com"
+      },
+      "keywords": [
+        "frontend",
+        "backend",
+        "delivery",
+        "e2e-testing",
+        "code-review",
+        "multi-agent"
+      ]
+    }
+  ]
+}

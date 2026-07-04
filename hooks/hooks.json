@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "SubagentStart": [
+      {
+        "matcher": "cypress-expert|playwright-expert|frontend-engineer|ui-ux-specialist|frontend-reviewer|ui-ux-reviewer|frontend-architect|backend-architect|backend-engineer|database-engineer|backend-reviewer|backend-behaviour-driver|postman-expert|security-auditor|websocket-engineer|sr-reviewer|sa-reviewer|qa-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/agent_memory_hook.py\" subagent-start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "cypress-expert|playwright-expert|frontend-engineer|ui-ux-specialist|frontend-reviewer|ui-ux-reviewer|frontend-architect|backend-architect|backend-engineer|database-engineer|backend-reviewer|backend-behaviour-driver|postman-expert|security-auditor|websocket-engineer|sr-reviewer|sa-reviewer|qa-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/agent_memory_hook.py\" subagent-stop"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/agent_memory_hook.py\" subagent-stop"
+          }
+        ]
+      }
+    ]
+  }
+}

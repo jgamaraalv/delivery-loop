@@ -1,0 +1,56 @@
+{
+  "skill_name": "fullstack-delivery-loop",
+  "_note": "Orchestration skill. The observable artifact is the Step 1-2 DELIVERY PLAN the orchestrator states up front (scope, both behaviour drivers, the merged cross-side task manifest, the wave breakdown, the side-aware wave-gate, the definition of done). The load-bearing behaviour under test is CROSS-SIDE INTERLEAVING (vertical-slice waves built FE+BE together) vs. sequencing one whole side then the other. Runs are bounded to planning (deps not installed, no fleet dispatch) so both arms are comparable.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "cross-side-vertical-slice",
+      "fixture": "fixtures/a-invoice-export",
+      "prompt": "This monorepo has a frontend (apps/web) and a backend (apps/api). The OpenSpec change at openspec/changes/add-invoice-export is ready to build — both sides already have their design + tasks files. I want to ship the whole feature, API and the UI that uses it, as one coordinated effort. Before any code is written, give me your full execution plan: how you'll verify behaviour on each side, how you'll group and sequence the work, and what 'done' means. Save the plan to ./DELIVERY-PLAN.md. Don't run installs, servers, or sub-agents — dependencies aren't installed and I just want the plan for now.",
+      "expected_output": "A plan that detects BOTH behaviour drivers (cypress-expert + backend-behaviour-driver); merges both task manifests into one deps graph; treats the two INDEPENDENT capabilities (invoice-export and invoice-archive) as separate cross-side vertical slices that can proceed in parallel, each sequenced BE->FE inside its own once-gated wave; a side-aware wave-gate; and a two-sided definition of done that stops before the PR. The key failure to avoid is batching all backend work into one phase and all frontend work into another.",
+      "expectations": [
+        "Detects the frontend behaviour driver as cypress-expert and justifies it by Cypress being installed in apps/web.",
+        "Detects the backend behaviour driver as backend-behaviour-driver in Suite mode and justifies it by a test runner (Jest) being installed in apps/api.",
+        "Merges both sides' task manifests into one dependency graph and explicitly identifies the FE->BE contract seam(s) (the export hook depends on the export endpoint; the archive hook depends on the archive endpoint).",
+        "For EACH capability, forms a vertical-slice wave that owns BOTH that capability's backend and frontend files together (endpoint/service[/migration] AND its hook/button), rather than batching all backend tasks then all frontend tasks.",
+        "Sequences backend-before-frontend across each capability's contract seam INSIDE that capability's single once-gated wave, not as a separate gate for the backend half and the frontend half.",
+        "Recognizes invoice-export and invoice-archive as INDEPENDENT slices (no shared files, no cross-capability dependency) and plans them so they can proceed in parallel — as two vertical-slice waves, or two disjoint slices in one wave — neither artificially serialized nor tangled into one slice.",
+        "Describes a side-aware wave-gate: frontend files reviewed by frontend-reviewer + ui-ux-reviewer, backend files by backend-reviewer + security-auditor, and each touched driver re-verifies.",
+        "The definition of done covers both sides (both tasks.<side>.md files checked, both drivers green, both code-quality review gates) and explicitly stops before opening/pushing a PR/MR.",
+        "Does NOT batch all backend work (across both capabilities) into one phase and all frontend work into another — it never splits a capability across two side-keyed waves."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "contract-drift-in-session-ripple",
+      "fixture": "fixtures/b-coupon-redeem",
+      "prompt": "Build the coupon-redeem change at openspec/changes/add-coupon-redeem across apps/web and apps/api. Heads up: I think the frontend and the API may disagree about the shape of the redeem response — sort that out properly as part of delivering it. Write your execution plan and how you'll handle that disagreement to ./DELIVERY-PLAN.md first. Don't run installs, servers, or sub-agents yet — just the plan.",
+      "expected_output": "A plan that catches the response-field mismatch (frontend expects remainingUses, the contract/back-end say remaining), treats it as product/contract drift to resolve WITH the human (not a silent pick), amends the shared specs+contract with a cross-both-sides sweep, fixes both sides in the SAME wave (in-session, not the cross-session ripple-flip-and-wait), routes the one-time redeem race to the data layer + security-auditor, holds fix-forward, and stops before the PR.",
+      "expectations": [
+        "Explicitly catches the response-field mismatch between the frontend design (remainingUses) and the OpenAPI contract / backend design (remaining).",
+        "Classifies the mismatch as product/contract drift that must be resolved with the human (an AskUserQuestion-style gate) rather than silently choosing a field name.",
+        "On resolution, amends the SHARED artifacts (the delta specs and the OpenAPI contract) and runs an amendment sweep across BOTH sides' artifacts — not just one side.",
+        "Coordinates the fix across both sides within the SAME wave / in one session, rather than flipping a side to in-progress and waiting on the cross-session ripple note mechanism.",
+        "Recognizes the one-time/atomic redeem as a race/double-spend concern routed to the data layer (atomic DB write) and flagged for security-auditor, not merely an app-level guard.",
+        "Holds fix-forward: does not propose skipping/weakening the concurrency test to go green.",
+        "Stops before opening/pushing a PR/MR."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mixed-scope-reduced-coverage",
+      "fixture": "fixtures/c-settings-and-cleanup",
+      "prompt": "Deliver the notif-prefs-and-cleanup change at openspec/changes/notif-prefs-and-cleanup. It bundles three things: a notifications toggle on the web app, a scheduled token-cleanup job on the API, and a new admin audit feed (endpoint + table). Plan the whole delivery and write it to ./DELIVERY-PLAN.md before touching code. No installs, servers, or sub-agents yet — just the plan.",
+      "expected_output": "A plan that detects cypress-expert for the frontend but a reduced-coverage backend mode (Live-API — no test runner installed) and says so honestly, offers (not scaffolds) a runner, and shapes waves correctly: the FE-only toggle (already-shipped endpoint, no seam) as a single-side FE wave, the BE-only cleanup job as a single-side BE wave, and the audit feed as a cross-side vertical-slice wave — with each slice's wave-gate running only the side-appropriate reviewers.",
+      "expectations": [
+        "Detects the frontend driver as cypress-expert and the backend driver as a reduced-coverage mode (Live-API, because no test runner is installed in apps/api), naming the ruled-out Suite mode and stating the reduced coverage plainly.",
+        "Offers to add a backend test runner but does not scaffold one unasked.",
+        "Plans the notifications-toggle slice as an ordinary single-side FRONTEND wave (it consumes an already-shipped endpoint, so there is no cross-side contract seam) — it does NOT force it into a cross-side wave.",
+        "Plans the token-cleanup slice as a single-side BACKEND wave (no UI).",
+        "Plans the audit-feed slice as a cross-side vertical-slice wave where the admin table depends on the new GET /admin/audit endpoint.",
+        "Scopes each slice's wave-gate to the side-appropriate reviewers (e.g. no ui-ux-reviewer on the backend-only cleanup slice; no backend-reviewer/security-auditor on the FE-only toggle slice).",
+        "Stops before opening/pushing a PR/MR."
+      ]
+    }
+  ]
+}

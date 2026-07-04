@@ -1,0 +1,41 @@
+# React 19 APIs
+
+> **⚠️ React 19+ only.** Skip this section if you're on React 18 or earlier.
+
+React 19 API changes that affect composition: `ref` becomes a regular prop and `use()` replaces `useContext()`.
+
+### React 19 API Changes (`react19-no-forwardref`)
+
+_Impact: MEDIUM — cleaner component definitions and context usage. Tags: react19, refs, context, hooks._
+
+In React 19, `ref` is now a regular prop (no `forwardRef` wrapper needed), and `use()` replaces `useContext()`.
+
+**Incorrect (forwardRef in React 19):**
+
+```tsx
+const ComposerInput = forwardRef<TextInput, Props>((props, ref) => {
+  return <TextInput ref={ref} {...props} />
+})
+```
+
+**Correct (ref as a regular prop):**
+
+```tsx
+function ComposerInput({ ref, ...props }: Props & { ref?: React.Ref<TextInput> }) {
+  return <TextInput ref={ref} {...props} />
+}
+```
+
+**Incorrect (useContext in React 19):**
+
+```tsx
+const value = useContext(MyContext)
+```
+
+**Correct (use instead of useContext):**
+
+```tsx
+const value = use(MyContext)
+```
+
+`use()` can also be called conditionally, unlike `useContext()`.

@@ -1,0 +1,44 @@
+{
+  "name": "delivery-chain",
+  "displayName": "Delivery Chain",
+  "description": "Continuous fullstack delivery loops — orchestrates frontend, backend, and quality subagents (behaviour drivers, engineers, UI/UX specialist, code/security reviewers, architects) in a test → diagnose → fix → review → secure → re-test cycle until the work is production-ready",
+  "version": "1.0.0",
+  "author": {
+    "name": "João Vequiato",
+    "email": "guilive13@gmail.com"
+  },
+  "homepage": "https://github.com/jgamaraalv/delivery-loop",
+  "repository": "https://github.com/jgamaraalv/delivery-loop",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "backend",
+    "delivery",
+    "e2e-testing",
+    "code-review",
+    "multi-agent",
+    "claude-code-plugin"
+  ],
+  "skills": "./.claude/skills/",
+  "mcpServers": "./.mcp.json",
+  "agents": [
+    "./.claude/agents/frontend/ui-ux-specialist.md",
+    "./.claude/agents/frontend/frontend-engineer.md",
+    "./.claude/agents/frontend/cypress-expert.md",
+    "./.claude/agents/frontend/playwright-expert.md",
+    "./.claude/agents/frontend/frontend-reviewer.md",
+    "./.claude/agents/frontend/ui-ux-reviewer.md",
+    "./.claude/agents/frontend/frontend-architect.md",
+    "./.claude/agents/backend/backend-architect.md",
+    "./.claude/agents/backend/backend-engineer.md",
+    "./.claude/agents/backend/database-engineer.md",
+    "./.claude/agents/backend/backend-reviewer.md",
+    "./.claude/agents/backend/backend-behaviour-driver.md",
+    "./.claude/agents/backend/postman-expert.md",
+    "./.claude/agents/backend/security-auditor.md",
+    "./.claude/agents/backend/websocket-engineer.md",
+    "./.claude/agents/quality/sr-reviewer.md",
+    "./.claude/agents/quality/sa-reviewer.md",
+    "./.claude/agents/quality/qa-reviewer.md"
+  ]
+}
